@@ -29,10 +29,10 @@ Haz clic en la imagen para ver la grabación en YouTube:
 ## Tarjetas electrónicas
 
 - **EPS:** proyecto editable de Altium, esquemáticos, librerías, PCB y documentación disponible en `03_Hardware/EPS/`.
-- **OBC:** la tarjeta definida como versión de trabajo/final es la PCB manual: [`PCB_manual.PcbDoc`](03_Hardware/OBC/PCB_manual.PcbDoc). El OutJob del proyecto quedó preparado para generar fabricación y verificación desde esa PCB.
+- **OBC:** el sistema tiene una sola PCB OBC. Su documento de diseño de referencia es [`PCB_manual.PcbDoc`](03_Hardware/OBC/PCB_manual.PcbDoc); el OutJob del proyecto está preparado para generar fabricación y verificación desde ese diseño.
 - **Cámara:** esquemáticos en `03_Hardware/CAM/Esquematicos/` y PCB enrutada en `03_Hardware/CAM/PCB/CAM.PcbDoc`. Todavía no tiene DRC ni salidas de fabricación en el repositorio.
 
-**Estado de fabricación de OBC:** los Gerber que actualmente están en `04_Fabricacion/OBC/GerberX2/` llevan el prefijo `PCB_automático2_` y pertenecen a la PCB automática; no deben usarse para fabricar la PCB manual. Las salidas de taladrado, pick-and-place y DRC con nombre `PCB_manual` sí están disponibles. Los Gerber de la manual aún requieren regeneración y revisión en Altium. También hay que confirmar que el PDF de Draftsman use `PCB_manual.PcbDoc` antes de liberarlo.
+**Estado de fabricación de OBC:** las salidas publicadas todavía no forman un paquete de fabricación completo y validado para la PCB de referencia. Hay archivos de taladrado, pick-and-place y DRC; los Gerber deben generarse y revisarse desde `PCB_manual.PcbDoc`. También hay que confirmar que el PDF de Draftsman corresponda a ese mismo diseño antes de liberarlo.
 
 ### Revisión de cada tarjeta
 
@@ -67,7 +67,7 @@ El STEP se almacena mediante Git LFS.
 ## Riesgos y pendientes
 
 - **J1/J2 de la cámara:** en `CAM.PcbDoc` la huella del PC/104 no es la de la OBC y la EPS. El pin 1 coincide, pero la fila par queda corrida 5.08 mm. Hay que cambiar la huella antes de fabricar.
-- **Salidas de fabricación incompletas:** los Gerber de la OBC son de la PCB automática; en `04_Fabricacion/EPS/Gerber/` solo están los reportes, sin archivos `.gbr`; la cámara no tiene paquete.
+- **Salidas de fabricación incompletas:** a la OBC le falta un paquete Gerber completo y validado; en `04_Fabricacion/EPS/Gerber/` solo están los reportes, sin archivos `.gbr`; la cámara aún no tiene paquete de fabricación.
 - **Margen de energía:** +11.7 % por órbita sin calefactor y +5.2 % con él, por debajo del 10 % pedido.
 - **3V3_COM en el AX100:** la ventana es 3.30–3.40 V y el margen inferior depende de la resistencia de contacto del PC/104, que no está publicada. Se mide en banco.
 - **Sensor de la cámara:** el MT9P031 está en fin de vida; hay que confirmar existencias.

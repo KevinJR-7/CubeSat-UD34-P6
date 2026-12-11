@@ -61,7 +61,7 @@ El STEP se almacena mediante Git LFS.
 - `03_Hardware/`: proyectos y esquemáticos de las tarjetas.
 - `04_Fabricacion/`: BOM, archivos de taladrado, Gerber disponibles y planos.
 - `05_Mecanica/`: modelo STEP y documentación mecánica.
-- `06_Presupuestos_y_costos/`: presupuestos y BOM por tarjeta.
+- `06_Presupuestos_y_costos/`: BOM por tarjeta y [presupuesto consolidado para 1, 10, 100 y 1000 unidades](06_Presupuestos_y_costos/Presupuesto_CubeSatUD34_1_10_100_1000.xlsx). Los precios de componentes son estimados; faltan cotizaciones de fabricación y ensamble, así que el costo total está incompleto.
 - `07_Verificacion/`: reportes de DRC y estado disponibles.
 
 ## Riesgos y pendientes

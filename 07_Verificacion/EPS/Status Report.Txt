@@ -1,0 +1,10 @@
+Output: Design Rules Check
+Type  : DRC
+From  : PCB Document [UD34_EPS_PCB1.PcbDoc]
+   Generated File[UD34_EPS_PCB1.html]
+
+
+Files Generated   : 1
+Documents Printed : 0
+
+Finished Output Generation At 04:12:34 a. m. On 11/12/2026

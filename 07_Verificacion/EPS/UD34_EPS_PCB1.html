@@ -1,0 +1,431 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+        h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+            padding: 0.3em;
+        }
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+        body {
+			font-family : segoe ui;
+        }
+
+        td, th {
+            padding: 0.5em;
+			text-align : left;
+			width: 10em;
+        }
+        th {
+			background-color : #EEEEEE;
+
+        }
+        th.column1, td.column1 {
+            text-align: left;
+            width : auto;
+        }
+        table {
+            width : 100%;
+			font-size: 0.9em;
+        }
+        
+        .DRC_summary_header {                           
+            padding-bottom : 0.1em;
+            border : 0px solid black;                           
+            width: 100%;
+			align: left;
+        }
+
+        .DRC_summary_header_col1, 
+        .DRC_summary_header_col2, 
+        .DRC_summary_header_col3  {
+            color : black;
+            font-size:100%;
+                        padding : 0em;
+            padding-top : 0.2em;
+            padding-bottom 0.2em;
+            border : 0px solid black;
+            vertical-align: top;
+			text-align: left;
+        }
+        
+        .DRC_summary_header_col1 {                              
+			font-weight: bold;
+			width: 8em;
+        }
+
+        .DRC_summary_header_col2 {       
+			width: 0.1em;
+		
+        }
+
+        .DRC_summary_header_col3 {       
+			width : auto;
+        }
+
+        .header_holder  {
+        Width = 100%;
+        border = 0px solid green;
+        padding = 0;
+        }
+        
+        
+        .front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+                {
+            left:0;
+            top:0;
+			padding: 0em;
+            padding-top : 0.1em;            
+            border : 0px solid black;
+            width : 100%;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        .front_matter_column1 {
+            width : 8em;   
+			font-weight: bold;
+        }
+        
+        .front_matter_column2 {
+            width: 0.1em;
+        }
+
+        .front_matter_column3 {
+            width         : auto;  
+        }
+        
+        .total_column1, .total_column {
+            font-weight : bold;
+        }
+        .total_column1 {
+			text-align : left;
+        }
+        .warning, .error {
+            color : red;
+            font-weight : bold;
+        }
+        tr.onmouseout_odd {
+			background-color : #white;
+        }
+        tr.onmouseout_even { 
+			background-color : #FAFAFA;
+        }
+        tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+        } 
+        a:link, a:visited, .q a:link,.q a:active,.q {
+            color: #21489e; 
+        }
+        a:link.callback, a:visited.callback { 
+            color: #21489e; 
+        }
+        p.contents_level1 {
+            font-weight : bold;
+            font-size : 110%;
+            margin : 0.5em;
+        }
+        p.contents_level2 {
+            position : relative;
+            left : 20px;
+            margin : 0.5em;
+        }
+    </style><script type="text/javascript">
+        function coordToMils(coord) {
+            var number = coord / 10000;
+            
+            if (number != number.toFixed(3))
+                number = number.toFixed(3);
+
+            return number + 'mil'
+        }
+
+        function coordToMM(coord) {
+            var number = 0.0254 * coord / 10000;
+            
+            if (number != number.toFixed(4))
+                number = number.toFixed(4);
+            
+            return number + 'mm'
+        }
+    
+        function convertCoord(coordNode, units) {
+            for (var i = 0; i < coordNode.childNodes.length; i++) {
+                coordNode.removeChild(coordNode.childNodes[i]);
+            }
+
+            var coord = coordNode.getAttribute('value');
+            if (coord != null) {
+                if (units == 'mm') {
+                    textNode = document.createTextNode(coordToMM(coord));
+                    coordNode.appendChild(textNode);
+                } else if (units == 'mil') {
+                    textNode = document.createTextNode(coordToMils(coord));     
+                    coordNode.appendChild(textNode);    
+                }
+            }
+        }
+    
+        function convertUnits(unitNode, units) {
+            for (var i = 0; i < unitNode.childNodes.length; i++) {
+                unitNode.removeChild(unitNode.childNodes[i]);       
+            }
+        
+            textNode = document.createTextNode(units); 
+            unitNode.appendChild(textNode);
+        }
+    
+        function changeUnits(radio_input, units) {
+            if (radio_input.checked) {
+            
+                var elements = document.getElementsByName('coordinate');
+                if (elements) {
+                    for (var i = 0; i < elements.length; i++) {
+                        convertCoord(elements[i], units);
+                    }
+                }
+    
+                var elements = document.getElementsByName('units');
+                if (elements) {
+                    for (var i = 0; i < elements.length; i++) {
+                        convertUnits(elements[i], units);
+                    }
+                }
+            }
+        }
+    </script></head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+        "><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">11/12/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">04:12:29 a. m.</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:04</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc" class="file"><acronym title="C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc">C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">23</td></tr>
+</table>
+</td>
+</table><a name="IDAYL2IPJZYEZ4PDMFGKAM2X0PKB1FHYCXGQFJA0FFDUGA2EZXNDQB"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPV1B3OXBY4EPHGO0NN0A5OLTHMC55OZS0ITMZPNYEI4SMBQFEUWN">Clearance Constraint (Gap=0.15mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDZBMM3OXQYQMPJMEHXDN1KXQ22P20CHMXIRDHK4LUFCNTX2HF5D2F">Clearance Constraint (Gap=0.1mm) (InNet('ILIM_HIZ')),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDKZF2QI4L3TF3N3NGCUJAZHFBWI2FAYVZJW3UKOIU2KK3GSJNAHZE">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDW3TAPUDBN4HHDOOA1YWWM0TE3F0ATRLNQ4POYNBKAXRUBVI0Y0HJ">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5PZCHK5TPXS5NZXSOBSXXF3I0FNTY443SCOFDLNSLHWLEPXQKZLJ">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDXY0BJRILZ151P1LDGDVVNTZCCHMXI3YZPAZAKZIWSK3BZOAC555">Width Constraint (Min=0.15mm) (Max=5mm) (Preferred=0.2mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPTV20TBZSK0JNDKFHSLXUBJNBG4UCDCOTRKWIJG5WY4AD4EYKGRJ">Width Constraint (Min=0.2mm) (Max=5mm) (Preferred=0.8mm) (InNet('B_POS') or InNet('VCELL_MID') or InNet('B_NEG') or InNet('VBAT_PACK') or InNet('VBAT_INH') or InNet('VSYS') or InNet('VBUS') or InNet('PMID') or InNet('SOLAR_OR') or InNet('VBAT_MTQ') or InNet('VBATT') or InNet('3V3_COM') or InNet('5V_COM'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID305MML0VR0VOBQXBUN14PGF5JM3YWD0EAEFNVAMBG21BMCFFJE0E">Width Constraint (Min=0.2mm) (Max=5mm) (Preferred=0.5mm) (InNet('3V3_MAIN') or InNet('5V_MAIN') or InNet('3V3_OBC') or InNet('3V3_ANT') or InNet('5V_PL') or InNet('VBAT_RW') or InNet('HEAT_SW'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXVUYPRP1UFR5CU2WJOUXRXTYOBTWZINVOQB0W2PFHOSLJ5XGN0WG">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBIWUPS1VX133MGGN1OXEGMQHKHQW4QNEJ3H2AICJZJ14S5BJIBPH">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXJVAIDDIBE4CISYMLSYYJEBJDCIE0N5LQHWHUCB45MTZWLR5FUVL">Minimum Annular Ring (Minimum=0.125mm) (IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDRV1ZAE3TESEBG2CEWZK2A4AB4MZG5JIDUDPTIZO3OMASJWGM5OJD">Hole Size Constraint (Min=0.025mm) (Max=4mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLJJO1V24TP1ULUZTSQLAWCWXSB5E2QYKW0NTQSPOKNJM2YWCMCQO">Hole To Hole Clearance (Gap=0.45mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDMFU22E0LEA15P04ZEL0TJASEBGIF20OMJJSCVNMSXPJRNWCJMQ2E">Minimum Solder Mask Sliver (Gap=0.1mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLZ0MDACAFBRDNQ2USKCZVFTSDRAUKNJQSLXVVKR22W3BHWLFRJH">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">7</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID1WE2AUVJF1WXM3UDVNF4WR02RKT4IWG5VGEHA4JXOWJKQ2QSZMGI">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">12</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDKMFY3ES4GINDGC0EUQJNKIZUXNRZGYVCNNAW1KJ2YCVMN1XQW2WN">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID3B5QQZ5FU1P2PU2XCW0SCHUHUFOPDZ5YT4QOX4EPZ3SBK5MUVA0H">Board Clearance Constraint (Gap=0mm) (All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID4BICA54YLW3ZN1BYL4PQNDSZEO2ATGRDXOGVI5PBTVSNZ4W4UVMP">Height Constraint (Min=0mm) (Max=3.5mm) (Prefered=3.5mm) (OnBottom)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDEFKEAZM2T5R0JMN0OAZMUX5H4FOWKTBBNY0UMCESQZP2XHZIL3EC">Height Constraint (Min=0mm) (Max=25mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDVVYOALVFVCPBJ5Y053Z1X3PZBL0UXOMAMJG1D0CPNHGL4EQQZCTJ">Height Constraint (Min=0mm) (Max=10mm) (Prefered=10mm) (OnTop and not (InComponent('BH1') or InComponent('BH2') or InComponent('J1') or InComponent('J2')))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">23</td>
+</tr>
+</table><br><a name="IDLZ0MDACAFBRDNQ2USKCZVFTSDRAUKNJQSLXVVKR22W3BHWLFRJH"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2080.416mil|Location2.X=2088.082mil|Location1.Y=2105.617mil|Location2.Y=2113.284mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2080.416mil|Location2.X=2088.082mil|Location1.Y=2105.617mil|Location2.Y=2113.284mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C32-1(53.8mm,52.5mm) on L1 SIG And Text "C35" (51.74mm,53.34mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2762.919mil|Location2.X=2770.586mil|Location1.Y=2409.352mil|Location2.Y=2417.018mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2762.919mil|Location2.X=2770.586mil|Location1.Y=2409.352mil|Location2.Y=2417.018mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad D12-1(70mm,61.701mm) on L1 SIG And Text "*" (70.635mm,60.596mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2015.651mil|Location2.X=2023.318mil|Location1.Y=83.745mil|Location2.Y=91.412mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2015.651mil|Location2.X=2023.318mil|Location1.Y=83.745mil|Location2.Y=91.412mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad D5-1(51.701mm,2.5mm) on L1 SIG And Text "*" (50.596mm,1.865mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2063.889mil|Location2.X=2071.556mil|Location1.Y=2387.502mil|Location2.Y=2395.169mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2063.889mil|Location2.X=2071.556mil|Location1.Y=2387.502mil|Location2.Y=2395.169mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R35-1(53mm,60.823mm) on L1 SIG And Text "C75" (52.04mm,60.14mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3010.717mil|Location2.X=3021.967mil|Location1.Y=3236.966mil|Location2.Y=3248.216mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3010.717mil|Location2.X=3021.967mil|Location1.Y=3236.966mil|Location2.Y=3248.216mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.065mm &lt; 0.254mm) Between Pad R52-2(77.5mm,83.096mm) on L1 SIG And Text "*" (76.603mm,82.504mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.065mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2695.69mil|Location2.X=2706.94mil|Location1.Y=799.89mil|Location2.Y=811.14mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2695.69mil|Location2.X=2706.94mil|Location1.Y=799.89mil|Location2.Y=811.14mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.173mm &lt; 0.254mm) Between Pad R9-1(69.15mm,20.4mm) on L1 SIG And Text "R9" (67.2mm,20.34mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.173mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2974.178mil|Location2.X=2985.428mil|Location1.Y=3235.967mil|Location2.Y=3248.35mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2974.178mil|Location2.X=2985.428mil|Location1.Y=3235.967mil|Location2.Y=3248.35mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.088mm &lt; 0.254mm) Between Pad U13-1(75.225mm,82.5mm) on L1 SIG And Text "*" (76.603mm,82.504mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.088mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID1WE2AUVJF1WXM3UDVNF4WR02RKT4IWG5VGEHA4JXOWJKQ2QSZMGI"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2976.201mil|Location2.X=2989.854mil|Location1.Y=3198.562mil|Location2.Y=3209.812mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2976.201mil|Location2.X=2989.854mil|Location1.Y=3198.562mil|Location2.Y=3209.812mil|Absolute=True">Silk To Silk Clearance Constraint: (0.048mm &lt; 0.254mm) Between Text "*" (76.603mm,82.504mm) on Top Overlay And Track (74.976mm,81.29mm)(75.71mm,81.29mm) on Top Overlay Silk Text to Silk Clearance [0.048mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2978.691mil|Location2.X=2986.357mil|Location1.Y=3202.702mil|Location2.Y=3210.369mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2978.691mil|Location2.X=2986.357mil|Location1.Y=3202.702mil|Location2.Y=3210.369mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "*" (76.603mm,82.504mm) on Top Overlay And Track (75.71mm,81.29mm)(75.71mm,82.024mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2024.165mil|Location2.X=2035.415mil|Location1.Y=2117.994mil|Location2.Y=2129.244mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2024.165mil|Location2.X=2035.415mil|Location1.Y=2117.994mil|Location2.Y=2129.244mil|Absolute=True">Silk To Silk Clearance Constraint: (0.113mm &lt; 0.254mm) Between Text "C35" (51.74mm,53.34mm) on Top Overlay And Track (51.4mm,11.55mm)(51.4mm,88.85mm) on Top Overlay Silk Text to Silk Clearance [0.113mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2021.935mil|Location2.X=2033.185mil|Location1.Y=3330.396mil|Location2.Y=3341.646mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2021.935mil|Location2.X=2033.185mil|Location1.Y=3330.396mil|Location2.Y=3341.646mil|Absolute=True">Silk To Silk Clearance Constraint: (0mm &lt; 0.254mm) Between Text "C45" (51.627mm,84.135mm) on Top Overlay And Track (51.4mm,11.55mm)(51.4mm,88.85mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3306.59mil|Location2.X=3317.84mil|Location1.Y=3058.155mil|Location2.Y=3069.405mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3306.59mil|Location2.X=3317.84mil|Location1.Y=3058.155mil|Location2.Y=3069.405mil|Absolute=True">Silk To Silk Clearance Constraint: (0mm &lt; 0.254mm) Between Text "C78" (84.01mm,77.947mm) on Top Overlay And Track (83.19mm,77.72mm)(87.235mm,77.72mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2516.447mil|Location2.X=2527.697mil|Location1.Y=1657.375mil|Location2.Y=1668.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2516.447mil|Location2.X=2527.697mil|Location1.Y=1657.375mil|Location2.Y=1668.625mil|Absolute=True">Silk To Silk Clearance Constraint: (0.221mm &lt; 0.254mm) Between Text "L2" (65.198mm,42.24mm) on Top Overlay And Track (63.85mm,40.85mm)(63.85mm,45.15mm) on Top Overlay Silk Text to Silk Clearance [0.221mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2566.224mil|Location2.X=2577.474mil|Location1.Y=1716.411mil|Location2.Y=1727.661mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2566.224mil|Location2.X=2577.474mil|Location1.Y=1716.411mil|Location2.Y=1727.661mil|Absolute=True">Silk To Silk Clearance Constraint: (0mm &lt; 0.254mm) Between Text "L2" (65.198mm,42.24mm) on Top Overlay And Track (65.425mm,43.125mm)(65.425mm,44.675mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2264.307mil|Location2.X=2276.206mil|Location1.Y=1959.123mil|Location2.Y=1970.373mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2264.307mil|Location2.X=2276.206mil|Location1.Y=1959.123mil|Location2.Y=1970.373mil|Absolute=True">Silk To Silk Clearance Constraint: (0.16mm &lt; 0.254mm) Between Text "L3" (58.678mm,49.737mm) on Top Overlay And Track (57.245mm,50.05mm)(57.55mm,50.05mm) on Top Overlay Silk Text to Silk Clearance [0.16mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2264.089mil|Location2.X=2275.339mil|Location1.Y=1952.707mil|Location2.Y=1963.957mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2264.089mil|Location2.X=2275.339mil|Location1.Y=1952.707mil|Location2.Y=1963.957mil|Absolute=True">Silk To Silk Clearance Constraint: (0.002mm &lt; 0.254mm) Between Text "L3" (58.678mm,49.737mm) on Top Overlay And Track (57.55mm,49.745mm)(57.55mm,50.05mm) on Top Overlay Silk Text to Silk Clearance [0.002mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2266.036mil|Location2.X=2277.286mil|Location1.Y=1104.411mil|Location2.Y=1115.661mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2266.036mil|Location2.X=2277.286mil|Location1.Y=1104.411mil|Location2.Y=1115.661mil|Absolute=True">Silk To Silk Clearance Constraint: (0.011mm &lt; 0.254mm) Between Text "U1" (57.7mm,27.163mm) on Top Overlay And Track (55.027mm,28.277mm)(59.573mm,28.277mm) on Top Overlay Silk Text to Silk Clearance [0.011mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2271.94mil|Location2.X=2283.19mil|Location1.Y=1057.047mil|Location2.Y=1068.297mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2271.94mil|Location2.X=2283.19mil|Location1.Y=1057.047mil|Location2.Y=1068.297mil|Absolute=True">Silk To Silk Clearance Constraint: (0.088mm &lt; 0.254mm) Between Text "U1" (57.7mm,27.163mm) on Top Overlay And Track (56.287mm,26.848mm)(59.193mm,26.848mm) on Top Overlay Silk Text to Silk Clearance [0.088mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2338.336mil|Location2.X=2349.586mil|Location1.Y=3350.669mil|Location2.Y=3361.919mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2338.336mil|Location2.X=2349.586mil|Location1.Y=3350.669mil|Location2.Y=3361.919mil|Absolute=True">Silk To Silk Clearance Constraint: (0.073mm &lt; 0.254mm) Between Text "U8" (59.7mm,84.35mm) on Top Overlay And Track (59.4mm,83.5mm)(59.4mm,85.5mm) on Top Overlay Silk Text to Silk Clearance [0.073mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID3B5QQZ5FU1P2PU2XCW0SCHUHUFOPDZ5YT4QOX4EPZ3SBK5MUVA0H"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Board Clearance Constraint (Gap=0mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=-3.804mil|Location2.X=17.131mil|Location1.Y=411.202mil|Location2.Y=443.554mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=-3.804mil|Location2.X=17.131mil|Location1.Y=411.202mil|Location2.Y=443.554mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.339mm &lt; 0.5mm) Between Board Edge And Text "*" (0.415mm,10.865mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=-3.804mil|Location2.X=17.131mil|Location1.Y=588.367mil|Location2.Y=620.719mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=-3.804mil|Location2.X=17.131mil|Location1.Y=588.367mil|Location2.Y=620.719mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.339mm &lt; 0.5mm) Between Board Edge And Text "*" (0.415mm,15.365mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=-3.804mil|Location2.X=17.131mil|Location1.Y=1257.658mil|Location2.Y=1290.011mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=-3.804mil|Location2.X=17.131mil|Location1.Y=1257.658mil|Location2.Y=1290.011mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.339mm &lt; 0.5mm) Between Board Edge And Text "*" (0.415mm,32.365mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=-3.804mil|Location2.X=17.131mil|Location1.Y=1454.509mil|Location2.Y=1486.861mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\UD34_EPS_PCB1\UD34_EPS_PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=-3.804mil|Location2.X=17.131mil|Location1.Y=1454.509mil|Location2.Y=1486.861mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.339mm &lt; 0.5mm) Between Board Edge And Text "*" (0.415mm,37.365mm) on Top Overlay </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

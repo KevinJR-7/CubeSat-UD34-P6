@@ -1,0 +1,23 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: UD34_EPS_PCB1.PcbDoc   11/12/2026  04:12:18 a. m.
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : L1 SIG to L4 SIG
+ASCII RoundHoles File : UD34_EPS_PCB1.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      0.2mm (8mil)                                              Round             700       PTH        1815.69mm (71.48inch)
+T2      0.254mm (10mil)                                           Round             4         PTH        2.36mm (0.09inch)
+T3      0.6mm (24mil)                                             Round             48        PTH        223.24mm (8.79inch)
+T4      0.85mm (33mil)                                            Round             2         PTH        4.10mm (0.16inch)
+T5      1.1mm (43mil)                                             Round             104       PTH        291.66mm (11.48inch)
+T6      1.3mm (51mil)                                             Round             4         PTH        17.78mm (0.70inch)
+T7      1.32mm (52mil)                                            Round             4         PTH        118.81mm (4.68inch)
+T8      2.39mm (94mil)                                            Round             2         NPTH       80.92mm (3.19inch)
+T9      3.2mm (126mil)                                            Round             4         NPTH       287.13mm (11.30inch)
+T10     3.55mm (140mil)                                           Round             4         NPTH       100.87mm (3.97inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              876
+
+Total Processing Time (hh:mm:ss) : 00:00:00

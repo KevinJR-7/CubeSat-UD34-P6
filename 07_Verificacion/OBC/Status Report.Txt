@@ -1,0 +1,10 @@
+Output: Copy of Design Rules Check
+Type  : DRC
+From  : PCB Document [PCB_manual.PcbDoc]
+   Generated File[PCB_manual.html]
+
+
+Files Generated   : 1
+Documents Printed : 0
+
+Finished Output Generation At 05:51:48 a. m. On 11/12/2026
